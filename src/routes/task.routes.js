@@ -12,6 +12,7 @@ import {
   requestTaskAssignment,
 } from '../controllers/task.controller.js';
 import { authenticate, authorize } from '../middleware/auth.js';
+import { getSubtasksForTask, createSubtaskForTask } from '../controllers/subtask.controller.js';
 
 const router = express.Router();
 
@@ -30,5 +31,9 @@ router.delete('/:id', authorize('admin'), deleteTask);
 // Comment routes
 router.post('/:id/comments', addComment);
 router.get('/:id/comments', getComments);
+
+// Subtask routes scoped under a task
+router.get('/:id/subtasks', getSubtasksForTask);
+router.post('/:id/subtasks', createSubtaskForTask);
 
 export default router;
